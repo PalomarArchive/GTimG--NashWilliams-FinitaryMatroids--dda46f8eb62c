@@ -1,0 +1,149 @@
+version: "v0.4"
+
+project:
+  name: "Nash-Williams’ intersection conjecture for finitary matroids"
+  description: |-
+    We prove Nash-Williams’ matroid intersection conjecture, stating that any two finitary matroids on a common ground set admit a common independent set that can be partitioned into two parts whose respective closures cover the ground set. The countable case was previously established by Attila Joó in 2021.
+
+    Johannes Carmesin introduced me to this problem, which he also discusses in a [blog post](https://matroidunion.org/?p=6408). It is LPBench problem P114, “Nash-Williams’ matroid intersection conjecture”, whose statement had already been formalized in Lean by the LPBench team.
+
+    On the night of 17–18 December 2026, I obtained the proof by running an updated version of ProofCouncil with GPT-6.3 Astra as the Author. The proof was subsequently formalized in Lean using Codex, again with GPT-6.3 Astra.
+
+    We are currently working on an article explaining the proof.
+  authors: ["Tim Gehrunger"]
+  responsible_maintainers: ["Tim Gehrunger"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Intersection of two finitary matroids"
+    type: "other"
+    id: "Unpublished ProofCouncil working manuscript, December 2026, round 2"
+    location: "Main theorem, labelled main"
+    relationship: "formalizes"
+    note: >-
+      Tim Gehrunger obtained the informal argument with ProofCouncil before
+      the Lean formalization. The complete Lean proof is in this repository.
+  - title: "The Matroid Intersection Conjecture"
+    authors: ["Johannes Carmesin"]
+    type: "web discussion"
+    id: "https://matroidunion.org/?p=6408"
+    location: "The Matroid Union, 19 November 2026"
+    relationship: "background"
+    note: "Source of the problem statement used in the exploratory run."
+  - title: "Proof of Nash-Williams' intersection conjecture for countable matroids"
+    authors: ["Attila Joó"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.aim.2021.107608"
+    location: "Theorem 1.5, Proposition 4.1, Observation 4.2 and Corollary 4.3 (arXiv v6)"
+    relationship: "background"
+    note: >-
+      The countable stage uses a version of the one-element extension
+      argument for finitary pairs. This input is proved in Lean, not assumed.
+      See also https://arxiv.org/abs/1912.13253v6.
+  - title: "Hindrance from a wasteful common independent set"
+    authors: ["Attila Joó"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2501.04342v3"
+    location: "Sections 2-4"
+    relationship: "background"
+    note: "Work on hindrances and the uncountable case cited in the working manuscript."
+  - title: "Finite matchability under the matroidal Hall's condition"
+    authors: ["Attila Joó"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2305.12803v2"
+    location: "Section 2"
+    relationship: "background"
+    note: "Background on finite matchability, not an additional hypothesis."
+
+related_formalizations:
+  - title: "LPBench P114: Nash-Williams' matroid intersection conjecture"
+    id: "https://github.com/lp-bench/lp-bench/blob/936e0c03280192c57d6ece614363eb6987470efb/ProofBench/PROBLEMS/P114/P114.lean"
+    relationship: "adapts"
+    note: >-
+      The LPBench team supplied the formal statement, not the proof.
+      The first proof targeted their unchanged P114 on Lean 4.34.1.
+      This standalone port retains the theorem name, hypotheses and conclusion.
+  - title: "LPBench: Matroid.SatisfiesIntersection"
+    id: "https://github.com/lp-bench/lp-bench/blob/936e0c03280192c57d6ece614363eb6987470efb/ProofBench/Mathlib_Problems/Combinatorics/Matroid/Intersection.lean"
+    relationship: "adapts"
+    note: >-
+      The benchmark definition is reproduced in Challenge.lean and independently
+      in NashWilliams/Intersection.lean. Neither module depends on LPBench.
+  - title: "Matroid: Edmonds' finite matroid intersection theorem"
+    id: "https://github.com/apnelson1/Matroid/blob/3bbec1bcc3d41aa51253b05b3df5173f77240edc/Matroid/Intersection.lean"
+    relationship: "other"
+    note: >-
+      The solution imports the finite intersection theorem and rank lemmas
+      from this library. The challenge only imports Mathlib.
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35"]
+
+status:
+  scope: >-
+    Two finitary matroids with equal ground sets, including uncountable sets.
+    This does not assert the intersection property for all tame matroids.
+    The single placeholder in Challenge.lean is the comparison target only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "P114"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "ProofCouncil"
+      models: ["GPT-6.3 Astra", "Gemini 4 Neon"]
+      tool_setup: >-
+        GPT-6.3 Astra drafted and critiqued the informal proof. Astra and
+        Gemini 4 Neon supplied council feedback. A fresh critic also
+        reviewed the resulting manuscript.
+      prompting_notes: "Prove the finitary intersection conjecture for arbitrary ground sets."
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models: ["GPT-6.3 Astra"]
+      tool_setup: >-
+        Formalize the argument from the manuscript against LPBench P114
+        and check it in Lean, including the uncountable case.
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Port the Lean development to a standalone Lean 4.37 project, adapt
+        the imports and induction syntax, prepare the comparison target
+        and submission metadata, and run local verification.
+  notes: >-
+    Tim Gehrunger directed the research and formalization. Both the
+    mathematical argument and the Lean proof involved substantial AI work.
+
+fidelity:
+  divergences: >-
+    The benchmark predicate and P114 are restated locally rather than imported
+    from LPBench. The proof uses Mathlib's matroids and a pinned Matroid
+    library for the finite intersection theorem. The comparison target
+    does not ask for the stronger tame-matroid variant.
+
+review:
+  status: "unchecked"
+  notes: >-
+    The AI critic reviews concerned the informal manuscript. The standalone
+    P114 proof passed local axiom inspection and lake comparator --paranoid
+    on Lean 4.37.0. No independent human review of the Lean development is
+    claimed.
+
+alignment:
+  statements:
+    - source: "LPBench P114; Intersection of two finitary matroids, main theorem"
+      lean: "P114"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Johannes Carmesin introduced Tim Gehrunger to the problem. The LPBench
+  team had previously formalized the statement in Lean as problem P114.
