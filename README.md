@@ -99,9 +99,13 @@ printf 'import Solution\n#print axioms P114\n' | lake env lean --stdin
 
 The expected axioms are `propext`, `Classical.choice` and `Quot.sound`.
 The [Comparator configuration](comparator.json) permits exactly these three.
-The pinned [Matroid library](https://github.com/apnelson1/Matroid/blob/3bbec1bcc3d41aa51253b05b3df5173f77240edc/Matroid/Intersection.lean)
-supplies the finite intersection theorem on the solution side. No
-countable or uncountable intersection theorem is postulated.
+The solution uses [Edmonds' finite intersection theorem](vendor/Matroid/Intersection.lean)
+from the [Matroid library](https://github.com/apnelson1/Matroid/tree/3bbec1bcc3d41aa51253b05b3df5173f77240edc).
+The 28 required Lean modules are included unchanged in [vendor/Matroid](vendor/Matroid),
+with the upstream [Apache-2.0 licence](vendor/LICENSE). This lets Lake build
+them from source without fetching the compiled `lakefile.olean` tracked in
+the upstream repository. No countable or uncountable intersection theorem
+is postulated.
 
 ## Sources and automation
 

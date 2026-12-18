@@ -73,8 +73,10 @@ related_formalizations:
     id: "https://github.com/apnelson1/Matroid/blob/3bbec1bcc3d41aa51253b05b3df5173f77240edc/Matroid/Intersection.lean"
     relationship: "other"
     note: >-
-      The solution imports the finite intersection theorem and rank lemmas
-      from this library. The challenge only imports Mathlib.
+      The solution uses the finite intersection theorem and rank lemmas
+      from this revision. The 28 required Lean modules are included unchanged
+      in vendor/Matroid with the upstream Apache-2.0 licence in vendor/LICENSE.
+      The challenge only imports Mathlib.
 
 classification:
   arxiv: ["math.CO"]
@@ -125,8 +127,8 @@ automation:
 fidelity:
   divergences: >-
     The benchmark predicate and P114 are restated locally rather than imported
-    from LPBench. The proof uses Mathlib's matroids and a pinned Matroid
-    library for the finite intersection theorem. The comparison target
+    from LPBench. The proof uses Mathlib's matroids and the vendored Matroid
+    sources for the finite intersection theorem. The comparison target
     does not ask for the stronger tame-matroid variant.
 
 review:
